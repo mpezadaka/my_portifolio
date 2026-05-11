@@ -1,366 +1,224 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  .site { font-family: 'DM Sans', sans-serif; color: var(--color-text-primary); background: var(--color-background-primary); }
-
-  .hero {
-    background: var(--color-background-tertiary);
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    padding: 3rem 2rem 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: center;
+  :root {
+    --primary-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    --accent-color: #38bdf8;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
   }
 
-  .hero-tag {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-text-info);
-    background: var(--color-background-info);
-    border-radius: 100px;
-    padding: 4px 12px;
-    display: inline-block;
-    margin-bottom: 1rem;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { 
+    font-family: 'DM Sans', sans-serif; 
+    color: var(--text-main); 
+    background: var(--primary-gradient); 
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .site-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero {
+    padding: 4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
   }
 
   .hero-name {
     font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 0.75rem;
-    color: var(--color-text-primary);
+    font-size: 3rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .hero-tagline {
-    font-size: 15px;
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-    max-width: 480px;
-    font-weight: 300;
+    font-size: 16px;
+    color: var(--accent-color);
+    font-weight: 400;
+    letter-spacing: 0.5px;
   }
 
   .avatar {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    background: var(--color-background-info);
-    border: 2px solid var(--color-border-info);
+    background: var(--accent-color);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'Playfair Display', serif;
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 700;
-    color: var(--color-text-info);
-    flex-shrink: 0;
+    color: #0f172a;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
   }
 
   nav {
     display: flex;
-    gap: 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    background: var(--color-background-primary);
-    overflow-x: auto;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0 2rem;
+    border-bottom: 1px solid var(--border-color);
   }
 
   nav a {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
+    color: var(--text-dim);
     text-decoration: none;
-    padding: 0.85rem 1.25rem;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
+    padding: 1.2rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
     cursor: pointer;
+    border-bottom: 2px solid transparent;
   }
 
   nav a.active, nav a:hover {
-    color: var(--color-text-info);
-    border-bottom-color: var(--color-border-info);
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
   }
 
-  .section { padding: 2rem; display: none; }
+  .section { padding: 3rem; display: none; animation: fadeIn 0.5s ease; }
   .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
   .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
   }
 
-  .bio-text {
-    font-size: 14px;
-    line-height: 1.85;
-    color: var(--color-text-secondary);
-    font-weight: 300;
-  }
+  .bio-text p { margin-bottom: 1.2rem; color: var(--text-dim); font-size: 15px; }
 
-  .bio-text p + p { margin-top: 1rem; }
-
-  .highlight-strip {
-    margin: 1.5rem 0;
-    padding: 1rem 1.25rem;
-    background: var(--color-background-info);
-    border-left: 3px solid var(--color-border-info);
-    border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
-    font-size: 13px;
-    color: var(--color-text-info);
-    font-weight: 500;
-    line-height: 1.6;
+  .highlight-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(56, 189, 248, 0.1);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
+    font-style: italic;
   }
 
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
   }
 
   .skill-card {
-    background: var(--color-background-secondary);
-    border-radius: var(--border-radius-lg);
-    padding: 1rem 1.25rem;
-    border: 0.5px solid var(--color-border-tertiary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: 0.3s;
   }
 
-  .skill-card-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-tertiary);
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-
-  .skill-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
 
   .skill-tag {
-    font-size: 12px;
-    padding: 3px 10px;
-    border-radius: 100px;
-    background: var(--color-background-primary);
-    border: 0.5px solid var(--color-border-secondary);
-    color: var(--color-text-secondary);
-    font-weight: 400;
-  }
-
-  .edu-item {
-    padding: 1rem 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-  }
-  .edu-item:last-child { border-bottom: none; }
-
-  .edu-degree {
-    font-weight: 500;
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-
-  .edu-school {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    margin-bottom: 2px;
-  }
-
-  .edu-year {
-    font-size: 12px;
-    color: var(--color-text-tertiary);
-  }
-
-  .badge {
     display: inline-block;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 100px;
-    font-weight: 500;
-    margin-left: 8px;
-    vertical-align: middle;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-color);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 4px;
   }
 
-  .badge-green {
-    background: var(--color-background-success);
-    color: var(--color-text-success);
+  .contact-link {
+    display: block;
+    color: var(--text-main);
+    text-decoration: none;
+    margin-bottom: 10px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    transition: 0.3s;
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-bottom: 1.5rem;
-  }
+  .contact-link:hover { background: var(--accent-color); color: #0f172a; }
 
-  .contact-card {
-    background: var(--color-background-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .contact-card i { font-size: 18px; color: var(--color-text-info); }
-
-  .contact-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; }
-  .contact-value { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-top: 2px; }
-
-  .advocate-strip {
-    margin-top: 1.5rem;
-    padding: 1rem 1.25rem;
-    background: var(--color-background-secondary);
-    border-radius: var(--border-radius-lg);
-    border: 0.5px solid var(--color-border-tertiary);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .advocate-strip i { font-size: 22px; color: var(--color-text-warning); }
-  .advocate-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
-  .advocate-text strong { color: var(--color-text-primary); font-weight: 500; }
 </style>
+</head>
+<body>
 
-<h2 class="sr-only">Mpeza Daka — Portfolio Website</h2>
-
-<div class="site">
-  <div class="hero">
+<div class="site-container">
+  <header class="hero">
     <div>
-      <span class="hero-tag">Portfolio</span>
       <h1 class="hero-name">Mpeza Daka</h1>
-      <p class="hero-tagline">IT & Digital Solutions Specialist · Aspiring Data & Cybersecurity Analyst · Women in STEM Advocate</p>
+      <p class="hero-tagline">IT & Digital Solutions Specialist | Women in STEM Advocate</p>
     </div>
     <div class="avatar">MD</div>
-  </div>
+  </header>
 
   <nav>
-    <a class="active" onclick="showSection('about', this)">About me</a>
-    <a onclick="showSection('skills', this)">Skills</a>
+    <a class="active" onclick="showSection('about', this)">About</a>
+    <a onclick="showSection('skills', this)">Expertise</a>
     <a onclick="showSection('education', this)">Education</a>
-    <a onclick="showSection('contact', this)">Contact</a>
+    <a onclick="showSection('contact', this)">Connect</a>
   </nav>
 
   <div id="about" class="section active">
-    <h2 class="section-title">About me</h2>
+    <h2 class="section-title">Professional Profile</h2>
     <div class="bio-text">
-      <p>Mpeza Daka is a results-driven IT and digital solutions specialist at Pentatech Limited, an IT and media service provider, where she is part of a forward-thinking team driving AI solutions forward. She plays a key role in research and quality assurance for these solutions, ensuring they are robust, reliable, and ready to deliver real impact.</p>
-      <p>With a foundation in Computer Engineering and hands-on experience in help desk operations, network and database maintenance, and system troubleshooting, Mpeza is a dependable and effective technology professional. She also brings a creative dimension to her work, leveraging digital media strategies to drive brand engagement and connect technology to meaningful business outcomes.</p>
-      <p>Currently pursuing a Master's degree in IT with a focus on project management and tech team leadership, Mpeza is intentionally building towards a managerial role where she can lead teams, shape strategy, and deliver technology solutions at scale.</p>
+      <p>I am a results-driven professional at <strong>Pentatech Limited</strong>, focused on driving AI solutions and ensuring quality through rigorous research.</p>
+      <p>With a foundation in Computer Engineering, I bridge the gap between technical infrastructure—like network maintenance and system troubleshooting—and creative digital media strategies.</p>
     </div>
-    <div class="highlight-strip">
-      <i class="ti ti-sparkles" aria-hidden="true"></i> Driven by curiosity, continuous learning, and a clear vision for the future — Mpeza Daka is not just a technologist, but a leader in the making.
-    </div>
-    <div class="advocate-strip">
-      <i class="ti ti-heart" aria-hidden="true"></i>
-      <p class="advocate-text"><strong>Women in STEM advocate</strong> — proud to be representing and inspiring the next generation of girls in technology as the only woman on her AI team at Pentatech.</p>
+    <div class="highlight-box">
+      "Driven by curiosity and a vision for the future, I aim to lead teams that shape strategy and deliver technology solutions at scale."
     </div>
   </div>
 
   <div id="skills" class="section">
-    <h2 class="section-title">Skills</h2>
+    <h2 class="section-title">Technical Expertise</h2>
     <div class="skills-grid">
       <div class="skill-card">
-        <p class="skill-card-label">Technical</p>
-        <div class="skill-tag-list">
-          <span class="skill-tag">Network maintenance</span>
-          <span class="skill-tag">Database management</span>
-          <span class="skill-tag">Help desk support</span>
-          <span class="skill-tag">System troubleshooting</span>
-          <span class="skill-tag">Quality assurance</span>
-        </div>
+        <h3 style="font-size: 14px; margin-bottom: 10px;">DATA & ANALYTICS</h3>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Data Analysis</span>
       </div>
       <div class="skill-card">
-        <p class="skill-card-label">Data & Analytics</p>
-        <div class="skill-tag-list">
-          <span class="skill-tag">Data analysis</span>
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Excel</span>
-          <span class="skill-tag">Business intelligence</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <p class="skill-card-label">Cybersecurity</p>
-        <div class="skill-tag-list">
-          <span class="skill-tag">Network security</span>
-          <span class="skill-tag">Risk assessment</span>
-          <span class="skill-tag">System hardening</span>
-          <span class="skill-tag">Incident response</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <p class="skill-card-label">Leadership & Strategy</p>
-        <div class="skill-tag-list">
-          <span class="skill-tag">Project management</span>
-          <span class="skill-tag">Team leadership</span>
-          <span class="skill-tag">AI research</span>
-          <span class="skill-tag">Digital strategy</span>
-          <span class="skill-tag">Brand engagement</span>
-        </div>
+        <h3 style="font-size: 14px; margin-bottom: 10px;">IT OPERATIONS</h3>
+        <span class="skill-tag">Networking</span>
+        <span class="skill-tag">Cybersecurity</span>
+        <span class="skill-tag">Troubleshooting</span>
       </div>
     </div>
   </div>
 
   <div id="education" class="section">
     <h2 class="section-title">Education</h2>
-    <div class="edu-item">
-      <p class="edu-degree">Master of Science in Information Technology <span class="badge badge-green">In Progress</span></p>
-      <p class="edu-school">Focus: Project Management & Tech Team Leadership</p>
-      <p class="edu-year">Current</p>
-    </div>
-    <div class="edu-item">
-      <p class="edu-degree">Bachelor of Science in Computer Engineering</p>
-      <p class="edu-school">Foundation in networks, systems, and software engineering</p>
-      <p class="edu-year">Completed</p>
-    </div>
-    <div class="edu-item">
-      <p class="edu-degree">Data Analytics — Foundations Programme</p>
-      <p class="edu-school">Tech track exploring data analysis, business intelligence, and cybersecurity</p>
-      <p class="edu-year">2024 – Present</p>
-    </div>
+    <p><strong>MSc in Information Technology</strong> (In Progress)</p>
+    <p style="color: var(--text-dim); margin-bottom: 15px;">Focus on Project Management & Tech Leadership</p>
+    <p><strong>BSc in Computer Engineering</strong></p>
   </div>
 
   <div id="contact" class="section">
-    <h2 class="section-title">Contact</h2>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <i class="ti ti-briefcase" aria-hidden="true"></i>
-        <div>
-          <p class="contact-label">Employer</p>
-          <p class="contact-value">Pentatech Limited</p>
-        </div>
-      </div>
-      <div class="contact-card">
-        <i class="ti ti-map-pin" aria-hidden="true"></i>
-        <div>
-          <p class="contact-label">Location</p>
-          <p class="contact-value">Lusaka, Zambia</p>
-        </div>
-      </div>
-      <div class="contact-card">
-        <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
-        <div>
-          <p class="contact-label">LinkedIn</p>
-          <p class="contact-value">[Add your URL]</p>
-        </div>
-      </div>
-      <div class="contact-card">
-        <i class="ti ti-mail" aria-hidden="true"></i>
-        <div>
-          <p class="contact-label">Email</p>
-          <p class="contact-value">[Add your email]</p>
-        </div>
-      </div>
-    </div>
+    <h2 class="section-title">Get In Touch</h2>
+    <a href="#" class="contact-link">LinkedIn Profile</a>
+    <a href="mailto:your-email@example.com" class="contact-link">Email Me Directly</a>
+    <p style="margin-top: 20px; font-size: 13px; color: var(--text-dim);">Based in Lusaka, Zambia</p>
   </div>
 </div>
 
@@ -370,5 +228,10 @@ function showSection(id, el) {
   document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
 }
 </script>
